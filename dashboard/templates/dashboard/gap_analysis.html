@@ -1,0 +1,182 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="gap-page">
+
+    <!-- HEADER -->
+    <div class="gap-header">
+        <h3>Gap Analysis</h3>
+        <p>Identify missing disclosures across ESG principles</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="gap-card">
+
+        <div class="card-hdr">
+            <span class="card-title">Detected Gaps</span>
+            <span class="card-sub">{{ gaps|length }} issues found</span>
+        </div>
+
+        <table class="gap-table">
+
+            <thead>
+                <tr>
+                    <th style="width:180px;">Principle</th>
+                    <th>Issue</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for gap in gaps %}
+                <tr>
+
+                    <!-- PRINCIPLE -->
+                    <td>
+                        <span class="pill">
+                            {{ gap.principle }}
+                        </span>
+                    </td>
+
+                    <!-- ISSUE -->
+                    <td>
+                        <div class="issue-title">
+                            {{ gap.issue }}
+                        </div>
+                    </td>
+
+                    <!-- DESCRIPTION -->
+                    <td>
+                        <div class="issue-desc">
+                            {{ gap.reason }}
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+                {% if not gaps %}
+                <tr>
+                    <td colspan="3" class="empty">
+                        No gaps detected
+                    </td>
+                </tr>
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+/* PAGE */
+.gap-page{
+    padding:32px;
+    background:#f8fafc;
+}
+
+/* HEADER */
+.gap-header{
+    margin-bottom:20px;
+}
+
+.gap-header h3{
+    font-weight:600;
+    margin-bottom:4px;
+}
+
+.gap-header p{
+    font-size:13px;
+    color:#64748b;
+}
+
+/* CARD */
+.gap-card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+/* CARD HEADER */
+.card-hdr{
+    display:flex;
+    justify-content:space-between;
+    padding:16px 20px;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.card-title{
+    font-size:14px;
+    font-weight:600;
+}
+
+.card-sub{
+    font-size:12px;
+    color:#64748b;
+}
+
+/* TABLE */
+.gap-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.gap-table th{
+    text-align:left;
+    padding:14px 20px;
+    font-size:12px;
+    color:#94a3b8;
+    background:#f9fafb;
+}
+
+.gap-table td{
+    padding:18px 20px;
+    border-top:1px solid #f1f5f9;
+}
+
+/* HOVER */
+.gap-table tr:hover{
+    background:#f9fafb;
+}
+
+/* PRINCIPLE PILL */
+.pill{
+    background:#dcfce7;
+    color:#15803d;
+    padding:4px 10px;
+    font-size:11px;
+    border-radius:6px;
+    font-weight:600;
+}
+
+/* ISSUE */
+.issue-title{
+    font-size:14px;
+    font-weight:500;
+    color:#0f172a;
+}
+
+/* DESCRIPTION */
+.issue-desc{
+    font-size:13px;
+    color:#64748b;
+    line-height:1.5;
+}
+
+/* EMPTY STATE */
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+
+</style>
+
+{% endblock %}
